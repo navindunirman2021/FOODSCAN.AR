@@ -1,0 +1,468 @@
+/* =========================================================
+   FOODSCAN.AR — shared theme
+   Visual concept: supermarket barcode-scanner / kitchen ticket.
+   Near-black ground, laser-red scan accent, herb-green + amber
+   data accents, mono type for numbers, condensed display type
+   for headlines (printed-on-packaging feel).
+   ========================================================= */
+
+:root {
+  --bg: #0a0b08;
+  --surface: #15170f;
+  --surface-2: #1c1f15;
+  --line: rgba(237, 237, 230, 0.14);
+  --ink: #ededE6;
+  --ink-dim: #9a9c8f;
+  --scan-red: #ff3b30;
+  --herb: #5fa463;
+  --amber: #f2a93b;
+  --cheese: #f2c230;
+  --display: "Big Shoulders Display", "Archivo Black", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+  --body: "Inter", system-ui, sans-serif;
+  --radius: 2px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body { min-height: 100vh; }
+
+a { color: inherit; }
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--herb);
+}
+
+.eyebrow.red { color: var(--scan-red); }
+
+/* ---------- Landing page ---------- */
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 20px 0;
+}
+
+header.brand {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+  margin-bottom: 34px;
+}
+
+.brand-mark {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+}
+
+.brand-mark span { color: var(--scan-red); }
+
+.hero h1 {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(2.4rem, 9vw, 3.6rem);
+  line-height: 0.96;
+  letter-spacing: -0.01em;
+  margin: 10px 0 14px;
+  text-transform: uppercase;
+}
+
+.hero p {
+  color: var(--ink-dim);
+  font-size: 1rem;
+  line-height: 1.55;
+  max-width: 46ch;
+  margin: 0 0 28px;
+}
+
+/* Scanning food-card mockup */
+.card-mock {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 4 / 3;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 34px;
+}
+
+.card-mock .plate {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-mock .plate svg { width: 58%; height: 58%; }
+
+.card-mock .barcode {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  height: 26px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0px, var(--ink) 2px,
+    transparent 2px, transparent 5px,
+    var(--ink) 5px, var(--ink) 8px,
+    transparent 8px, transparent 10px
+  );
+  opacity: 0.85;
+}
+
+.card-mock .corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--scan-red);
+  opacity: 0.9;
+}
+.card-mock .corner.tl { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+.card-mock .corner.tr { top: 10px; right: 10px; border-left: none; border-bottom: none; }
+.card-mock .corner.bl { bottom: 10px; left: 10px; border-right: none; border-top: none; }
+.card-mock .corner.br { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+.card-mock .scanline {
+  position: absolute;
+  left: 0; right: 0;
+  height: 2px;
+  background: var(--scan-red);
+  box-shadow: 0 0 10px 2px rgba(255, 59, 48, 0.7);
+  animation: sweep 2.6s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  0%   { top: 4%; opacity: 0.2; }
+  8%   { opacity: 1; }
+  50%  { top: 92%; opacity: 1; }
+  58%  { opacity: 0.2; }
+  100% { top: 4%; opacity: 0.2; }
+}
+
+/* Mode tickets */
+.tickets { display: grid; gap: 14px; margin-bottom: 8px; }
+
+.ticket {
+  display: block;
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--herb);
+  border-radius: var(--radius);
+  padding: 18px 18px 20px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.ticket:nth-child(2) { border-left-color: var(--amber); }
+.ticket:active { transform: scale(0.99); }
+.ticket:hover { border-color: var(--ink-dim); }
+
+.ticket .mode-label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+}
+
+.ticket h2 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  margin: 4px 0 8px;
+  letter-spacing: 0.01em;
+}
+
+.ticket p {
+  color: var(--ink-dim);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  margin: 0 0 14px;
+}
+
+.ticket .go {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+}
+.ticket:nth-child(1) .go { color: var(--herb); }
+.ticket:nth-child(2) .go { color: var(--amber); }
+
+/* Live ticker */
+.ticker-wrap {
+  margin: 34px -20px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+  padding: 10px 0;
+}
+
+.ticker-label {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--scan-red);
+  padding: 0 20px 8px;
+  text-transform: uppercase;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: scroll-left 26s linear infinite;
+}
+
+.ticker-track span {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--ink-dim);
+  white-space: nowrap;
+  padding: 0 22px;
+  border-right: 1px solid var(--line);
+}
+.ticker-track span b { color: var(--ink); font-weight: 600; }
+
+@keyframes scroll-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+footer.credits {
+  text-align: center;
+  color: var(--ink-dim);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  padding: 26px 20px 40px;
+  line-height: 1.6;
+}
+
+/* ---------- AR pages (marker.html / markerless.html) ---------- */
+
+.ar-shell { position: fixed; inset: 0; background: #000; }
+
+.hud {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 20;
+  padding: 14px 14px calc(14px + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.hud > * { pointer-events: auto; }
+
+.hud-top {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(12px + env(safe-area-inset-top)) 14px 12px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.75), transparent);
+  pointer-events: none;
+}
+.hud-top > * { pointer-events: auto; }
+
+.back-pill, .status-pill {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  color: var(--ink);
+  background: rgba(21, 23, 15, 0.85);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 12px;
+}
+
+.status-pill.tracking { border-color: var(--herb); color: var(--herb); }
+
+.nutri-card {
+  background: rgba(21, 23, 15, 0.94);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--herb);
+  border-radius: var(--radius);
+  padding: 14px 16px 16px;
+  margin-bottom: 10px;
+  backdrop-filter: blur(6px);
+  display: none;
+}
+.nutri-card.show { display: block; }
+
+.nutri-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nutri-name {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.nutri-brand {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--ink-dim);
+  margin-top: 2px;
+}
+
+.grade-badge {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 0.85rem;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  color: #0a0b08;
+}
+
+.nutri-row {
+  display: flex;
+  gap: 14px;
+  margin-top: 12px;
+  font-family: var(--mono);
+}
+
+.nutri-stat { flex: 1; }
+.nutri-stat .v { font-size: 1.1rem; font-weight: 700; }
+.nutri-stat .l { font-size: 0.64rem; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.08em; }
+
+.macro-bars { display: flex; gap: 4px; height: 8px; margin-top: 12px; border-radius: 4px; overflow: hidden; background: var(--surface-2); }
+.macro-bars .b { height: 100%; }
+.macro-bars .protein { background: var(--herb); }
+.macro-bars .carbs { background: var(--amber); }
+.macro-bars .fat { background: var(--cheese); }
+
+.portion-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--ink-dim);
+}
+.portion-row input[type="range"] { flex: 1; accent-color: var(--scan-red); }
+.portion-row .pv { color: var(--ink); min-width: 3.2em; text-align: right; }
+
+.hint {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--ink-dim);
+  text-align: center;
+  padding: 8px 0 2px;
+}
+
+.search-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.search-row input {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 0.9rem;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+}
+.search-row button {
+  font-family: var(--mono);
+  background: var(--scan-red);
+  color: #0a0b08;
+  border: none;
+  padding: 0 14px;
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+
+.result-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; max-height: 34vh; overflow-y: auto; }
+.result-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.result-item .name { font-weight: 600; }
+.result-item .kcal { font-family: var(--mono); color: var(--amber); flex-shrink: 0; }
+
+.model-toggle { display: flex; gap: 8px; margin-bottom: 10px; }
+.model-toggle button {
+  flex: 1;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  background: var(--surface);
+  color: var(--ink-dim);
+  border: 1px solid var(--line);
+  padding: 10px 8px;
+  border-radius: var(--radius);
+}
+.model-toggle button.active { color: var(--bg); background: var(--herb); border-color: var(--herb); }
+
+.place-btn {
+  width: 100%;
+  font-family: var(--mono);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: var(--scan-red);
+  color: #0a0b08;
+  border: none;
+  padding: 14px;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+.place-btn:disabled { background: var(--surface-2); color: var(--ink-dim); }
+
+.xr-unsupported {
+  position: fixed; inset: 0;
+  background: var(--bg);
+  color: var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  padding: 30px;
+  text-align: center;
+  font-family: var(--body);
+}
+.xr-unsupported .box { max-width: 380px; }
+.xr-unsupported h2 { font-family: var(--display); text-transform: uppercase; }
+.xr-unsupported code { font-family: var(--mono); color: var(--amber); }
+
+@media (min-width: 640px) {
+  .hud, .hud-top { max-width: 480px; left: 50%; transform: translateX(-50%); }
+}

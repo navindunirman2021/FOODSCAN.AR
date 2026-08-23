@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>FOODSCAN.AR — Scan a card, see the meal</title>
+<meta name="description" content="A WebXR/WebAR nutrition scanner — scan a printed food card for marker-based AR, or place meals on your table with markerless AR and live nutrition data." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="page">
+
+  <header class="brand">
+    <div class="brand-mark">FOODSCAN<span>.AR</span></div>
+    <div class="eyebrow">INTE42312</div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow red">WEBXR NUTRITION SCANNER</div>
+    <h1>Scan the card.<br />See the meal.</h1>
+    <p>
+      Point your camera at a printed food card to anchor a 3D dish in augmented reality,
+      or place meals straight onto your table with markerless AR and pull live nutrition
+      facts as you go — no app install required.
+    </p>
+
+    <div class="card-mock" aria-hidden="true">
+      <div class="plate">
+        <svg viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="46" r="30" fill="#161813" stroke="#3a3d31" stroke-width="1"/>
+          <circle cx="50" cy="42" r="20" fill="#d9a24b"/>
+          <ellipse cx="50" cy="34" rx="20" ry="6" fill="#e3a857"/>
+          <rect x="30" y="40" width="40" height="4" fill="#f2c230" transform="rotate(6 50 42)"/>
+        </svg>
+      </div>
+      <div class="corner tl"></div><div class="corner tr"></div>
+      <div class="corner bl"></div><div class="corner br"></div>
+      <div class="scanline"></div>
+      <div class="barcode"></div>
+    </div>
+
+    <div class="tickets">
+      <a class="ticket" href="marker.html">
+        <div class="mode-label">Mode 01 — Marker AR</div>
+        <h2>Scan Food Card</h2>
+        <p>Point your camera at a printed marker card to anchor a 3D meal on top of it, with live nutrition pulled in as it's recognised.</p>
+        <div class="go">Launch scanner →</div>
+      </a>
+
+      <a class="ticket" href="markerless.html">
+        <div class="mode-label">Mode 02 — Markerless AR</div>
+        <h2>Place On Table</h2>
+        <p>Uses the WebXR Device API's hit-testing to drop a meal onto any real surface. Search any food to update its live nutrition panel.</p>
+        <div class="go">Launch placement →</div>
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<div class="ticker-wrap">
+  <div class="ticker-label">● Live feed — Open Food Facts</div>
+  <div class="ticker-track" id="ticker">
+    <span>Connecting to Open Food Facts…</span>
+  </div>
+</div>
+
+<footer class="credits">
+  Built with A-Frame · AR.js · Three.js WebXR · Open Food Facts API<br/>
+  Nutrition data © Open Food Facts contributors, ODbL license
+</footer>
+
+<script src="js/off-api.js"></script>
+<script src="js/ticker.js"></script>
+</body>
+</html>

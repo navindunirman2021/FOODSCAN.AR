@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>Markerless Placement — FOODSCAN.AR</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+<style>
+  #gestureLayer { position: fixed; inset: 0; z-index: 1; }
+  #arCanvasWrap { position: fixed; inset: 0; z-index: 0; }
+  #overlay { position: fixed; inset: 0; z-index: 5; display: none; }
+  #overlay.live { display: block; }
+</style>
+</head>
+<body>
+
+<div id="arCanvasWrap"></div>
+
+<!-- Everything in here becomes the dom-overlay during the immersive-ar session -->
+<div id="overlay">
+  <div id="gestureLayer"></div>
+
+  <div class="hud-top">
+    <a class="back-pill" href="index.html">← Menu</a>
+    <div class="status-pill" id="statusPill">Find a surface…</div>
+  </div>
+
+  <div class="hud">
+    <div class="model-toggle">
+      <button id="btnBurger" class="active">🍔 Burger</button>
+      <button id="btnSalad">🥗 Salad</button>
+    </div>
+
+    <div class="search-row">
+      <input id="searchInput" type="text" placeholder="Search any food (e.g. 'oats')" />
+      <button id="searchBtn">Go</button>
+    </div>
+    <div class="result-list" id="resultList"></div>
+
+    <div class="nutri-card" id="nutriCard">
+      <div class="nutri-head">
+        <div>
+          <div class="nutri-name" id="nName">—</div>
+          <div class="nutri-brand" id="nBrand">—</div>
+        </div>
+        <div class="grade-badge" id="nGrade">?</div>
+      </div>
+      <div class="nutri-row">
+        <div class="nutri-stat"><div class="v" id="nKcal">0</div><div class="l">kcal / 100g</div></div>
+        <div class="nutri-stat"><div class="v" id="nProtein">0g</div><div class="l">Protein</div></div>
+        <div class="nutri-stat"><div class="v" id="nCarbs">0g</div><div class="l">Carbs</div></div>
+        <div class="nutri-stat"><div class="v" id="nFat">0g</div><div class="l">Fat</div></div>
+      </div>
+      <div class="macro-bars">
+        <div class="b protein" id="barProtein" style="flex:1"></div>
+        <div class="b carbs" id="barCarbs" style="flex:1"></div>
+        <div class="b fat" id="barFat" style="flex:1"></div>
+      </div>
+      <div class="portion-row">
+        <span>Portion</span>
+        <input type="range" id="portionSlider" min="50" max="200" value="100" step="5" />
+        <span class="pv" id="portionVal">100%</span>
+      </div>
+    </div>
+
+    <div class="hint" id="placeHint">Move your phone to find a surface, then tap to place the meal.</div>
+  </div>
+</div>
+
+<div class="xr-unsupported" id="unsupported" style="display:none">
+  <div class="box">
+    <h2>WebXR AR not available</h2>
+    <p>This device or browser doesn't support immersive <code>hit-test</code> AR sessions yet.
+    On phones, markerless WebXR AR currently works reliably in <b>Chrome / Edge on Android (ARCore)</b>.
+    It is <b>not supported in Safari on iOS</b>, since Apple has not shipped the WebXR Device API there.</p>
+    <p>Try Mode 01 (marker-based scanning) instead — it works in any modern mobile browser.</p>
+    <p><a class="back-pill" href="marker.html">← Try marker scan</a> &nbsp; <a class="back-pill" href="index.html">Menu</a></p>
+  </div>
+</div>
+
+<script src="js/off-api.js"></script>
+<script src="js/audio.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.165.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.165.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="js/markerless-app.js"></script>
+</body>
+</html>

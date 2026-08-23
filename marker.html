@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>Marker Scan — FOODSCAN.AR</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+
+<!-- A-Frame + AR.js (marker-based build). See README for pinned-version notes. -->
+<script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+<script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+</head>
+<body>
+
+<div class="hud-top">
+  <a class="back-pill" href="index.html">← Menu</a>
+  <div class="status-pill" id="statusPill">Point camera at a card</div>
+</div>
+
+<a-scene
+  class="ar-shell"
+  embedded
+  vr-mode-ui="enabled: false"
+  renderer="logarithmicDepthBuffer: true; antialias: true; alpha: true"
+  arjs="sourceType: webcam; detectionMode: mono_and_matrix; matrixCodeType: 3x3; debugUIEnabled: false; trackingMethod: best;"
+>
+
+  <a-assets></a-assets>
+
+  <!-- ================= MARKER A — "Burger Card" (Hiro preset) ================= -->
+  <a-marker preset="hiro" id="markerBurger" emitevents="true" smooth="true" smooth-count="6">
+    <a-entity position="0 0 0" scale="0.28 0.28 0.28" id="burgerRig">
+      <a-entity id="burgerSpin" animation="property: rotation; to: 0 360 0; loop: true; dur: 14000; easing: linear">
+        <a-cylinder color="#D9A24B" radius="0.6" height="0.16" position="0 0.08 0" shadow></a-cylinder>
+        <a-cylinder color="#4B2E1E" radius="0.58" height="0.12" position="0 0.22 0" shadow></a-cylinder>
+        <a-box color="#F2C230" depth="0.82" height="0.03" width="0.82" rotation="0 22 0" position="0 0.3 0" shadow></a-box>
+        <a-torus color="#5FA463" radius="0.5" radius-tubular="0.09" position="0 0.36 0" rotation="90 0 0" shadow></a-torus>
+        <a-sphere color="#E3A857" radius="0.62" theta-start="0" theta-length="100" position="0 0.42 0" shadow></a-sphere>
+      </a-entity>
+      <a-entity animation="property: position; to: 0 0.06 0; dir: alternate; loop: true; dur: 1400; easing: easeInOutSine" position="0 0 0">
+        <!-- gentle bob, purely decorative -->
+      </a-entity>
+    </a-entity>
+  </a-marker>
+
+  <!-- ================= MARKER B — "Salad Card" (Kanji preset) ================= -->
+  <a-marker preset="kanji" id="markerSalad" emitevents="true" smooth="true" smooth-count="6">
+    <a-entity position="0 0 0" scale="0.28 0.28 0.28" id="saladRig">
+      <a-entity id="saladSpin" animation="property: rotation; to: 0 360 0; loop: true; dur: 14000; easing: linear">
+        <a-sphere color="#EFE9DD" radius="0.65" theta-start="20" theta-length="70" position="0 0.28 0" rotation="180 0 0" shadow></a-sphere>
+        <a-torus color="#EFE9DD" radius="0.63" radius-tubular="0.025" position="0 0.3 0" rotation="90 0 0" shadow></a-torus>
+        <a-sphere color="#4B7B4E" radius="0.16" position="-0.2 0.34 0.1" scale="1 0.4 1" shadow></a-sphere>
+        <a-sphere color="#4B7B4E" radius="0.15" position="0.15 0.34 -0.12" scale="1 0.4 1" shadow></a-sphere>
+        <a-sphere color="#4B7B4E" radius="0.14" position="0 0.34 0.2" scale="1 0.4 1" shadow></a-sphere>
+        <a-sphere color="#D9483A" radius="0.07" position="-0.05 0.4 0.05" shadow></a-sphere>
+        <a-sphere color="#D9483A" radius="0.07" position="0.18 0.4 0.08" shadow></a-sphere>
+        <a-cylinder color="#7FAE6A" radius="0.07" height="0.02" position="-0.15 0.4 -0.1" shadow></a-cylinder>
+        <a-cylinder color="#7FAE6A" radius="0.07" height="0.02" position="0.1 0.4 -0.15" shadow></a-cylinder>
+      </a-entity>
+    </a-entity>
+  </a-marker>
+
+  <a-entity light="type: ambient; intensity: 0.7; color: #fff"></a-entity>
+  <a-entity light="type: directional; intensity: 0.6; color: #fff" position="1 2 1"></a-entity>
+
+  <a-entity camera></a-entity>
+</a-scene>
+
+<div class="hud">
+  <div class="nutri-card" id="nutriCard">
+    <div class="nutri-head">
+      <div>
+        <div class="nutri-name" id="nName">—</div>
+        <div class="nutri-brand" id="nBrand">—</div>
+      </div>
+      <div class="grade-badge" id="nGrade">?</div>
+    </div>
+
+    <div class="nutri-row">
+      <div class="nutri-stat"><div class="v" id="nKcal">0</div><div class="l">kcal / 100g</div></div>
+      <div class="nutri-stat"><div class="v" id="nProtein">0g</div><div class="l">Protein</div></div>
+      <div class="nutri-stat"><div class="v" id="nCarbs">0g</div><div class="l">Carbs</div></div>
+      <div class="nutri-stat"><div class="v" id="nFat">0g</div><div class="l">Fat</div></div>
+    </div>
+
+    <div class="macro-bars">
+      <div class="b protein" id="barProtein" style="flex:1"></div>
+      <div class="b carbs" id="barCarbs" style="flex:1"></div>
+      <div class="b fat" id="barFat" style="flex:1"></div>
+    </div>
+
+    <div class="portion-row">
+      <span>Portion</span>
+      <input type="range" id="portionSlider" min="50" max="200" value="100" step="5" />
+      <span class="pv" id="portionVal">100%</span>
+    </div>
+  </div>
+
+  <div class="hint" id="hint">Print or display the Hiro marker (burger card) or Kanji marker (salad card) — see README for printable links.</div>
+</div>
+
+<script src="js/off-api.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/marker-app.js"></script>
+</body>
+</html>
